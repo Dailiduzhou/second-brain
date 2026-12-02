@@ -61,7 +61,7 @@ database/  message-queue/  algorithm/  testing/  productivity/  knowledge-manage
 - 仓库内笔记使用 `[[笔记名]]`、`[[笔记名#标题]]` 或 `[[笔记名|显示文本]]`。
 - 外部网页使用标准 Markdown 链接；源码文件按 [[Git submodule 使用规范]] 使用仓库相对路径。
 - 新建、拆分或重命名笔记后，检查出链和入链。除 `AGENTS.md`、`README.md` 外，相关文章应建立有语义的双向链接。
-- 新笔记必须能从 [[Index Page]]、领域 hub 或其父笔记到达，禁止产生孤儿笔记。
+- 新笔记必须能从 [[Index]]、领域 hub 或其父笔记到达，禁止产生孤儿笔记。
 - 链接前确认目标文件和标题真实存在，不创建“以后也许会写”的空 wikilink。
 - 不为增加图谱连线而堆砌“相关链接”；正文中的链接应说明二者关系。
 - 重要结论使用 `> [!important]`，风险使用 `> [!warning]`，背景或版本信息使用 `> [!note]`。Callout 应有明确标题和简短正文，不把整篇文章塞进引用块。
