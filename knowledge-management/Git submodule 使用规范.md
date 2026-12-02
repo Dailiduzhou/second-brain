@@ -26,7 +26,7 @@ aliases:
 | submodule gitlink | 保存确切 commit | 提供该 commit |
 | `source/<仓库>/` 源码 | 不作为普通文件保存 | 保存源码及其历史 |
 
-当前 submodule 配置以 `.gitmodules` 为准。本规范由 [[Index Page]] 的“仓库规范”入口索引。
+当前 submodule 配置以 `.gitmodules` 为准。本规范由 [[Index]] 的“仓库规范”入口索引。
 
 > [!important] 父仓库只固定版本
 > 父仓库记录的是 submodule commit，不拥有 `source/` 中的源码文件。笔记提交与上游源码提交属于两个独立的版本控制边界。
