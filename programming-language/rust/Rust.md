@@ -22,4 +22,4 @@ Rust 系统编程语言学习笔记与资源汇总。
 ## 相关笔记
 - [[Tokio Mini-Redis 源码阅读]]
 ## 相关链接
-- [[Index Page]]
+- [[Index]]

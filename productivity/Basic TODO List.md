@@ -106,4 +106,4 @@ tags:
 
 
 ## 相关链接
-- [[Index Page]]
+- [[Index]]
