@@ -32,6 +32,7 @@ tags:
 - `testing`：测试工具与测试实践。
 - `programming-language`：编程语言。
 - `algorithm`：算法、数据结构与解题技巧。
+- `deep-learning`：深度学习基础概念、模型原理、PyTorch 实践与环境管理。
 - `productivity`：任务清单与个人效率。
 - `index`：入口页、导航页。
 - `knowledge-management`：知识库维护规范。
