@@ -121,7 +121,7 @@ with torch.no_grad():
 - **推理阶段加 `model.eval()` 与 `with torch.no_grad():`**：`torch.no_grad()` 禁用 Autograd，不构建计算图也不缓存前向激活值，更省显存且更快；`model.eval()` 用于关闭 Dropout、固定 BatchNorm 统计量（虽然 `nn.Linear` 本身无训练/推理行为差异，但尽早养成习惯可避免后续复杂模型踩坑）。
 
 > [!note] 数据量变大之后怎么演进？
-> 本例只有 3 条样本，直接把全量 `x_data` 喂进模型（即 Batch GD）。面对真实数据集时，只需替换第一步：用 `torch.utils.data.Dataset` 封装数据、用 `DataLoader(dataset, batch_size=..., shuffle=True)` 按 mini-batch 迭代，其余三步几乎保持不变。
+> 本例只有 3 条样本，直接把全量 `x_data` 喂进模型（即 Batch GD）。面对真实数据集时，只需替换第一步：用 `torch.utils.data.Dataset` 封装数据、用 `DataLoader(dataset, batch_size=..., shuffle=True)` 按 mini-batch 迭代（详见 [[PyTorch数据集加载与Mini-Batch]]），其余三步几乎保持不变。
 
 ## 相关链接
 
@@ -129,3 +129,6 @@ with torch.no_grad():
 - [[深度学习基础概念]]：本文代码背后的代价函数、梯度下降与反向传播计算图原理
 - [[uv管理PyTorch项目]]：使用 `uv` 准备 PyTorch 运行环境
 - [[逻辑斯蒂回归]]：在线性模型后引入非线性映射与交叉熵损失，从回归跨入二分类
+- [[PyTorch数据集加载与Mini-Batch]]：将全量张量输入升级为 `Dataset` / `DataLoader` 按 Mini-Batch 迭代
+- [[多层线性网络与激活函数]]：将单层 `nn.Linear(1, 1)` 扩展为多维输入与多层感知机
+- [[PyTorch处理多维输入和数据集加载]]：MNIST 多分类端到端训练实战概览
