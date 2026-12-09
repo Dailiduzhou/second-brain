@@ -176,3 +176,4 @@ class SimpleMNISTCNN(nn.Module):
 - [[PyTorch处理多维输入和数据集加载]]：MNIST 端到端训练与评估脚手架（可直接换用本文 `SimpleMNISTCNN`）
 - [[PyTorch数据集加载与Mini-Batch]]：图像批数据的 `Dataset` 与 `DataLoader` 加载机制
 - [[Softmax与多分类交叉熵]]：CNN 分类头输出 raw `logits` 配合 `nn.CrossEntropyLoss()` 的训练与推理写法
+- [[RNN概念与实战]]：从处理二维网格图像的 CNN 转向处理一维序列数据的 RNN（空间参数共享 vs 时间轴参数共享）

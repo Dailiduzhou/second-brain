@@ -117,6 +117,7 @@ class CustomTabularDataset(Dataset):
 
 - [[深度学习首页]]
 - [[PyTorch处理多维输入和数据集加载]]：把本文的 `DataLoader` 接入 MNIST 多分类完整训练循环
+- [[PyTorch变长序列与NameClassifier实战]]：自定义 `Dataset` 与 `collate_fn`（`padding` / `pack_padded_sequence`）处理变长文本序列实战
 - [[深度学习基础概念#Batch、SGD 与 Epoch]]：Batch GD、SGD、Mini-Batch 与 Epoch 的概念对比
 - [[PyTorch实现线性回归]]：从单维全量张量输入演进到 `Dataset` / `DataLoader` 批量迭代
 - [[uv管理PyTorch项目]]：声明式安装 `torch` 与 `torchvision` 环境

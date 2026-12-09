@@ -127,4 +127,6 @@ preds = logits.argmax(dim=1)           # 等价于 probs.argmax(dim=1)，形状 
 - [[逻辑斯蒂回归]]：二分类特例（Sigmoid + `nn.BCEWithLogitsLoss()`）与 BCE 推导
 - [[多层线性网络与激活函数#3. 为什么模型 forward 最后一步通常不做激活？]]：为什么回归/分类模型的 `forward` 末层通常都不加 `ReLU`、`Sigmoid` 或 `Softmax`
 - [[CNN概念介绍]]：CNN 分类头输出的 raw logits 同样直接交给 `nn.CrossEntropyLoss()`
+- [[RNN概念与实战]]：序列每步多分类损失与自回归生成（作古诗）中的 Softmax 温度采样
+- [[PyTorch变长序列与NameClassifier实战]]：多国姓名分类中的 `nn.CrossEntropyLoss()` 与推理置信度计算
 - [[概统知识梳理#最大似然估计（MLE）]]：交叉熵最小化等价于最大似然估计的概率论依据
