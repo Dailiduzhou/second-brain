@@ -38,11 +38,7 @@ $$\mathbf{o}_i W = W[i, :] \in \mathbb{R}^{1 \times E}$$
 
 `nn.Embedding(num_embeddings, embedding_dim)` 正是把这件事写成**按整数索引直接查表（Lookup Table）**——既不需要先构造巨大的 One-hot 矩阵，也不浪费算力乘零，同时在反向传播时只更新本轮 batch 中实际被查到的那几行向量。
 
-### 核心签名与张量形状变化解答
-
-## 第 4 题
-
-该文件系统采用的是**链接式多级索引块**结构：每个索引块记录 248248 个数据块的物理地址和 11 个指向下一个索引块的指
+### 核心签名与张量形状变化
 
 ```python
 nn.Embedding(
