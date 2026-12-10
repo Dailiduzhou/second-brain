@@ -121,3 +121,4 @@ class CustomTabularDataset(Dataset):
 - [[深度学习基础概念#Batch、SGD 与 Epoch]]：Batch GD、SGD、Mini-Batch 与 Epoch 的概念对比
 - [[PyTorch实现线性回归]]：从单维全量张量输入演进到 `Dataset` / `DataLoader` 批量迭代
 - [[uv管理PyTorch项目]]：声明式安装 `torch` 与 `torchvision` 环境
+- [[d2l版教学脚手架]]：D2L 如何用 `DataModule` 与 `get_tensorloader` 封装 `TensorDataset` 与 `DataLoader`

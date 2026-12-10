@@ -14,7 +14,7 @@ tags:
 
 # PyTorch 变长序列与 Name Classifier 实战
 
-真实的文本与时序数据往往长度参差不齐——例如**姓名国籍分类（Name Classifier）**任务中，把 `Maclean` 预测为 `English`、把 `Vajnichy` 预测为 `Russian`，每个姓名的字符数各不相同。本文以 **`Embedding -> Bidirectional GRU -> Linear`** 架构串联自定义 `Dataset` / `collate_fn`、`padding`、**`pack_padded_sequence`** 与双向隐藏态 `concat`，重点拆解循环网络的维度设计规范。本文是 [[RNN概念与实战]] 的进阶实战专题；前置知识见 [[Embedding与词向量]]、[[LSTM与GRU]] 与 [[PyTorch数据集加载与Mini-Batch]]，领域总入口见 [[深度学习首页]]。
+真实的文本与时序数据往往长度参差不齐——例如**姓名国籍分类（Name Classifier）** 任务中，把 `Maclean` 预测为 `English`、把 `Vajnichy` 预测为 `Russian`，每个姓名的字符数各不相同。本文以 **`Embedding -> Bidirectional GRU -> Linear`** 架构串联自定义 `Dataset` / `collate_fn`、`padding`、**`pack_padded_sequence`** 与双向隐藏态 `concat`，重点拆解循环网络的维度设计规范。本文是 [[RNN概念与实战]] 的进阶实战专题；前置知识见 [[Embedding与词向量]]、[[LSTM与GRU]] 与 [[PyTorch数据集加载与Mini-Batch]]，领域总入口见 [[深度学习首页]]。
 
 ## 一、设计 RNN/GRU 网络时，如何系统设定各层维度？
 

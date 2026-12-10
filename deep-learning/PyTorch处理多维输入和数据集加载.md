@@ -223,3 +223,4 @@ if __name__ == "__main__":
 - [[uv管理PyTorch项目]]：使用 `uv` 准备 `torch` 与 `torchvision` 运行环境
 - [[PyTorch实现线性回归]]：PyTorch 训练四步法与 `zero_grad` / `backward` / `step` 基础
 - [[逻辑斯蒂回归]]：二分类 Sigmoid + BCE 损失（与多分类 Softmax + Cross-Entropy 形成对照）
+- [[d2l版教学脚手架]]：对照本文手写训练/评估循环与按批加权损失，理解 `d2l.Trainer` 与 `Averager` 的抽象封装

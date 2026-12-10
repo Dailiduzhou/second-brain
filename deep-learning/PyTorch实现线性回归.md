@@ -132,3 +132,4 @@ with torch.no_grad():
 - [[PyTorch数据集加载与Mini-Batch]]：将全量张量输入升级为 `Dataset` / `DataLoader` 按 Mini-Batch 迭代
 - [[多层线性网络与激活函数]]：将单层 `nn.Linear(1, 1)` 扩展为多维输入与多层感知机
 - [[PyTorch处理多维输入和数据集加载]]：MNIST 多分类端到端训练实战概览
+- [[d2l版教学脚手架]]：用 D2L 的 `DataModule` / `Module` / `Trainer` 改写本文线性回归示例，对照手写训练循环与教学脚手架的职责边界
