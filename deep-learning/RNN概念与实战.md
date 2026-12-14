@@ -212,3 +212,5 @@ loss = criterion(out.reshape(-1, 4), labels.reshape(-1)) # 一次完成 5 步总
 - [[CNN概念介绍]]：对比 CNN 的“空间参数共享”与 RNN 的“时间轴参数共享”
 - [[Softmax与多分类交叉熵]]：序列每步多分类损失与自回归生成中的温度采样
 - [[多层线性网络与激活函数#3. 为什么模型 forward 最后一步通常不做激活？]]：为何 `Linear` 分类头末尾不加激活
+- [[直观理解Transformer]]：从 RNN 串行隐藏状态演进到 Transformer 并行自注意力机制
+- [[自回归生成与因果掩码]]：对比单向 RNN 串行自回归训练与 Transformer 因果掩码并行训练

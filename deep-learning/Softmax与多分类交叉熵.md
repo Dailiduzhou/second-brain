@@ -129,4 +129,6 @@ preds = logits.argmax(dim=1)           # 等价于 probs.argmax(dim=1)，形状 
 - [[CNN概念介绍]]：CNN 分类头输出的 raw logits 同样直接交给 `nn.CrossEntropyLoss()`
 - [[RNN概念与实战]]：序列每步多分类损失与自回归生成（作古诗）中的 Softmax 温度采样
 - [[PyTorch变长序列与NameClassifier实战]]：多国姓名分类中的 `nn.CrossEntropyLoss()` 与推理置信度计算
+- [[直观理解Transformer]]：缩放点积注意力中的 Softmax 权重归一化与 $\sqrt{d_k}$ 防止饱和
+- [[自回归生成与因果掩码]]：Softmax 前的 $-\infty$ 因果掩码与推理期 Temperature / Top-k / Top-p 解码采样
 - [[概统知识梳理#最大似然估计（MLE）]]：交叉熵最小化等价于最大似然估计的概率论依据

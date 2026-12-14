@@ -147,3 +147,4 @@ for epoch in range(1, 31):
 - [[PyTorch变长序列与NameClassifier实战]]：`nn.Embedding(..., padding_idx=0)` 与 `pack_padded_sequence` 配合实战
 - [[多层线性网络与激活函数#3. 为什么模型 forward 最后一步通常不做激活？]]：为何 `self.fc(out)` 后直接返回 raw logits
 - [[Softmax与多分类交叉熵]]：序列每步多分类为何配合 `nn.CrossEntropyLoss()`
+- [[直观理解Transformer]]：静态词向量如何在自注意力中通过上下文偏移 $\Delta \vec{E}_i$ 获得语境语义
