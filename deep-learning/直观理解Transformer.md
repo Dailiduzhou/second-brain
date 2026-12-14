@@ -34,7 +34,9 @@ tags:
 
 **Attention 要做的事很纯粹**：利用上下文中其他 token 的信息，为每个 token 计算一个语义偏移量 $\Delta \vec{E}_i$，把原始静态向量更新为结合语境后更精准的向量：
 
-$$\vec{E}_i' = \vec{E}_i + \Delta \vec{E}_i$$
+$$
+\vec{E}_i' = \vec{E}_i + \Delta \vec{E}_i
+$$
 
 在完整的 Transformer 模块中，这一步“原向量 + 注意力增量”直接对应架构图里的**残差连接（Residual Connection，`Add & Norm`）**。
 
@@ -44,13 +46,17 @@ $$\vec{E}_i' = \vec{E}_i + \Delta \vec{E}_i$$
 
 经典的缩放点积注意力公式回答了这个问题：
 
-$$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
+$$
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+$$
 
 ### 1. $Q, K, V$ 矩阵与“自”注意力的含义
 
 公式中的 $Q, K, V$ 分别代表 **Query（查询）**、**Key（键）** 和 **Value（值）**。设输入序列的向量矩阵为 $X \in \mathbb{R}^{L \times d_{\text{model}}}$（$L$ 为序列长度，$d_{\text{model}}$ 为嵌入维度），则：
 
-$$Q = X W_Q,\qquad K = X W_K,\qquad V = X W_V$$
+$$
+Q = X W_Q,\qquad K = X W_K,\qquad V = X W_V
+$$
 
 > [!note] 可学习投影参数
 > $W_Q, W_K \in \mathbb{R}^{d_{\text{model}} \times d_k}$ 与 $W_V \in \mathbb{R}^{d_{\text{model}} \times d_v}$ 都是模型在训练过程中学出来的参数矩阵。
@@ -66,7 +72,9 @@ $$Q = X W_Q,\qquad K = X W_K,\qquad V = X W_V$$
 
 假设输入一句话（8 个 token）：
 
-$$\text{a fluffy blue creature roamed the verdant forest}$$
+$$
+\text{a fluffy blue creature roamed the verdant forest}
+$$
 
 将 $Q$ 与 $K^\top$ 相乘，得到一个 $L \times L$ 的注意力打分矩阵：第 $(i, j)$ 个元素等于点积 $\mathbf{q}_i \cdot \mathbf{k}_j$，代表**第 $i$ 个 token 对第 $j$ 个 token 的关心程度**（或者说这两个 token 在当前关注维度上的相关性）。
 
@@ -88,7 +96,11 @@ $$\text{a fluffy blue creature roamed the verdant forest}$$
    当 $d_k$ 较大时，点积结果容易出现绝对值很大的正负数，直接送进 Softmax 会使分布过度尖锐（接近 one-hot），进入梯度几乎为 $0$ 的饱和区。**除以 $\sqrt{d_k}$ 正是为了把点积的方差大致拉回 $1$**，让 Softmax 输出与梯度保持稳定。
 
 2. **Softmax 归一化做什么？**
-   $$\mathrm{softmax}(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
+
+   $$
+   \mathrm{softmax}(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
+   $$
+
    它的作用是将原始相关性得分压成非负且总和为 $1$ 的权重分布，使下一步与 $V$ 相乘成为合法的**加权平均**。关于 Softmax 的平移不变性、数值稳定性与温度系数 $T$，详见 [[Softmax与多分类交叉熵]]。
 
 > [!tip] Decoder-only 中的关键一步：掩码发生在 Softmax 之前
