@@ -42,7 +42,7 @@ tags:
    - 由于纯注意力计算本身只看点积、不区分词的先后位置，必须在入口叠加[[Transformer位置编码|位置编码（Positional Encoding）]] 注入语序信息。
 1. **左侧 Encoder（堆叠 $N$ 层）**
    - `Multi-Head Attention`：无因果掩码的**双向自注意力**，每个源 token 都能同时看到源序列的上下文；
-   - `Feed Forward`：逐位置（position-wise）前馈网络，对每个 token 向量做非线性变换，进一步加工语义特征；
+   - `Feed Forward`：逐位置（position-wise）前馈网络，对每个 token 向量做非线性变换，进一步加工语义特征与检索事实知识（详见 [[Transformer中的MLP]]）；
    - 顶层输出整段源序列的上下文特征矩阵 $H_{\text{enc}}$，送给右侧 Decoder 充当交叉注意力的 $K, V$。
 3. **右侧 Decoder（堆叠 $N$ 层）**
    - 入口 `Outputs (shifted right)`：训练时目标序列整体右移一位（补起始符），对应 [[自回归生成与因果掩码]] 中“用前文预测下一词”的对齐方式；
@@ -73,5 +73,6 @@ tags:
 - [[自回归生成与因果掩码]]：架构图中 `Outputs (shifted right)` 与 `Masked Multi-Head Attention` 的原理
 - [[多头注意力机制]]：架构图中 `Multi-Head Attention` 的公式与张量维度流
 - [[Transformer位置编码]]：绝对位置编码与 RoPE / ALiBi 等相对位置编码原理与 PyTorch 实现
+- [[Transformer中的MLP]]：架构图中 `Feed Forward` 层的升维提问、非线性门控与事实知识存储直觉
 - [[Embedding与词向量]]：架构图底部的 `Input / Output Embedding`
 - [[Softmax与多分类交叉熵]]：架构图顶部的 `Linear -> Softmax` 与训练期多分类交叉熵
