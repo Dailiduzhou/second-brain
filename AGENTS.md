@@ -65,6 +65,7 @@ database/  message-queue/  algorithm/  testing/  productivity/  knowledge-manage
 - 链接前确认目标文件和标题真实存在，不创建“以后也许会写”的空 wikilink。
 - 不为增加图谱连线而堆砌“相关链接”；正文中的链接应说明二者关系。
 - 重要结论使用 `> [!important]`，风险使用 `> [!warning]`，背景或版本信息使用 `> [!note]`。Callout 应有明确标题和简短正文，不把整篇文章塞进引用块。
+- 块级与跨行 LaTeX 公式（尤其是 `\begin{aligned}...\end{aligned}`）必须让开闭 `$$` 各自**单独成行**，在列表或 callout 内保持与上下文一致的缩进 / `>` 前缀并与正文留空行。**禁止**写成 `$$\begin{aligned}...\end{aligned}$$`：Quartz 的 `remark-math` 会把开头同行内容当元信息丢弃且无法识别结尾闭合，导致后续正文与代码块全部被吞进 `katex-error`；单行 `$$...$$` 也会退化为行内公式而非居中块级 `katex-display`。
 - 沿用项目已有 formatter 或相邻笔记格式。若仓库没有可执行的 formatter 配置，不要自行引入工具或对全库做机械格式化。
 
 ## Frontmatter
@@ -107,6 +108,7 @@ database/  message-queue/  algorithm/  testing/  productivity/  knowledge-manage
 - 新增 wikilink 的目标存在，章节链接的标题准确，拆分后的父子笔记互相可达。
 - 新笔记不是孤儿笔记；已有入口笔记已按需更新。
 - 代码路径存在，代码结论与标注的 commit 一致，没有粘贴无关的大块源码。
+- 涉及跨行 LaTeX 或复杂 Markdown/代码块排版时，按独立 `$$` 行规范复查；必要时运行 `./scripts/quartz.sh build`，确认生成 HTML 中无 `katex-error` 及未解析的 `[[...]]`。
 - `git diff --check` 无空白错误，`git diff -- <涉及文件>` 只包含本次任务需要的修改。
 - `source/` 和 submodule 指针没有因整理笔记而改变。
 
