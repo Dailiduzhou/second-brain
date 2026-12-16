@@ -49,7 +49,7 @@ $$\hat{y}_k = \text{Softmax}(\mathbf{z})_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_
 - **$K = 2$ 时退化为 Sigmoid**：当只有两个类别 $(z_1, z_2)$ 时：
   $$\hat{y}_1 = \frac{e^{z_1}}{e^{z_1} + e^{z_2}} = \frac{1}{1 + e^{-(z_1 - z_2)}} = \sigma(z_1 - z_2)$$
   可见 Softmax 就是 [[逻辑斯蒂回归#二、非线性映射：Sigmoid 函数]] 在多类场景下的自然推广；二分类只需直接预测差值 $z = z_1 - z_2$ 这 1 个 logit。
-- **温度系数 $T$（延伸）**：在缩放形式 $\text{Softmax}(\mathbf{z} / T)$ 中，$T < 1$ 会拉大得分差距使分布更尖锐（趋近 one-hot），$T > 1$ 会压平差距使分布更均匀；这一特性广泛用于知识蒸馏与大语言模型采样控制。
+- **温度系数 $T$（延伸）**：在缩放形式 $\text{Softmax}(\mathbf{z} / T)$ 中，$T < 1$ 会拉大得分差距使分布更尖锐（趋近 one-hot），$T > 1$ 会压平差距使分布更均匀；这一特性广泛用于知识蒸馏与大语言模型采样控制（解码采样中的应用见 [[文本生成采样]]）。
 
 ## 三、多分类交叉熵损失与梯度推导
 
@@ -131,4 +131,5 @@ preds = logits.argmax(dim=1)           # 等价于 probs.argmax(dim=1)，形状 
 - [[PyTorch变长序列与NameClassifier实战]]：多国姓名分类中的 `nn.CrossEntropyLoss()` 与推理置信度计算
 - [[直观理解Transformer]]：缩放点积注意力中的 Softmax 权重归一化与 $\sqrt{d_k}$ 防止饱和
 - [[自回归生成与因果掩码]]：Softmax 前的 $-\infty$ 因果掩码与推理期 Temperature / Top-k / Top-p 解码采样
+- [[文本生成采样]]：温度系数 $T$ 在 LLM 解码采样中的应用与 Top-k / Top-p / Min-p 截断策略
 - [[概统知识梳理#最大似然估计（MLE）]]：交叉熵最小化等价于最大似然估计的概率论依据

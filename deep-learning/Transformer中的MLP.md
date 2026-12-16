@@ -96,3 +96,4 @@ $$
 - [[交叉注意力与Transformer架构]]：经典架构图中 `Feed Forward` 与 `Add & Norm` 的位置
 - [[多头注意力机制]]：与 MLP 并列构成 Transformer 块的两大核心子层
 - [[多层线性网络与激活函数]]：通用全连接网络（MLP）与 ReLU / Sigmoid 等激活函数基础
+- [[文本生成采样]]：MLP 写回后的末位词元向量经 LM Head 投影为 logits，进入解码采样
