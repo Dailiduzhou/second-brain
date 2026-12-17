@@ -104,6 +104,19 @@ tags:
 - [ ] RAG优化检索方法
 - [ ] LLM推理优化，了解量化
 
+Deep Learning + AI Infra
+ - [ ] Build a LLM from scratch阅读
+ - [ ] 对照d2l.ai 补充细节
+ - [ ] 了解部署相关事情
+
+不切实际的想法
+- [ ] 
+模仿3B1B[这个视频](https://www.bilibili.com/video/BV1yVNU6xERx) 29:19-29:31这个部分。
+不借助AI，只使用文档，来检验自己的学习。
+流程：
+- 先训练一个超小LLM
+- 输出实际推理的采样情况，并可以调整Temperature
+- 学习使用manim，复刻这部分视频
 
 ## 相关链接
 - [[Index]]
