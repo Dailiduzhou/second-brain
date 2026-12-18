@@ -216,4 +216,5 @@ def build_alibi_bias(num_heads: int, seq_len: int, device: torch.device) -> torc
 - [[直观理解Transformer]]：单头缩放点积自注意力与语义偏移直觉
 - [[多头注意力机制]]：拆头后的张量形状流与 RoPE 接入位置
 - [[交叉注意力与Transformer架构]]：经典架构图入口处的 `Positional Encoding` 模块
+- [[KV Cache概念与细节]]：推理 Decode 阶段维护位置编码偏移指针（绝对位置编码与 RoPE 切片适配）
 - [[Embedding与词向量]]：词嵌入与绝对位置编码相加的输入表示
