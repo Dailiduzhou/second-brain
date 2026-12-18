@@ -99,15 +99,16 @@ tags:
  - [x] 华师匣子配置读取部分
  - [x] 项目中 gRPC 写法与注册
 
-## LLM
+## Agent
 - [ ] LLM-master项目阅读
 - [ ] RAG优化检索方法
-- [ ] LLM推理优化，了解量化
+- [ ] 看`DeepSeek-Harness`源码
 
-Deep Learning + AI Infra
+## Deep Learning + AI Infra
  - [ ] Build a LLM from scratch阅读
  - [ ] 对照d2l.ai 补充细节
  - [ ] 了解部署相关事情
+ - [ ] LLM推理优化，了解量化
 
 不切实际的想法
 - [ ] 
