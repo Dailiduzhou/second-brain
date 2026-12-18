@@ -1,3 +1,6 @@
 [submodule "source/ccnubox-be"]
 	path = source/ccnubox-be
 	url = https://github.com/asynccnu/ccnubox-be.git
+[submodule "source/LLMs-from-scratch"]
+	path = source/LLMs-from-scratch
+	url = https://github.com/rasbt/LLMs-from-scratch.git
