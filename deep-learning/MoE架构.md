@@ -52,3 +52,4 @@ tags:
 - [[LLM模型演进]]：MoE 在主流大模型架构时间线中的落地位置
 - [[Transformer中的MLP]]：MoE 所替换的稠密 FFN / MLP 结构与知识存储直觉
 - [[注意力机制优化]]：与 MoE 并行的另一条推理降本路线（压缩注意力 KV Cache）
+- [[从Qwen3看现代LLM架构]]：Qwen3-30B-A3B 的 from-scratch 路由与专家实现，对应细粒度 MoE 形态

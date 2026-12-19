@@ -118,3 +118,4 @@ self.register_buffer("cache_v", None, persistent=False)
 - [[文本生成采样]]：Decode 每步从末位 logits 采样出 `next_idx` 的策略与 PyTorch 实现
 - [[直观理解Transformer]]：缩放点积自注意力与 Decoder-only 整体生成链路
 - [[Git submodule 使用规范]]：仓库引用 `source/LLMs-from-scratch` 源码的版本固定约定
+- [[从Qwen3看现代LLM架构]]：Qwen3 的 KV Cache 实现，含 RoPE `offset`、GQA 缓存前不扩展与 `current_pos` 位置指针

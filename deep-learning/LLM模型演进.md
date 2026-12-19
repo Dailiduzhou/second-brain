@@ -54,3 +54,4 @@ GPT-2 定型了现代 Decoder-only LLM 的基本骨架（`Token Embedding + Posi
 - [[Transformer位置编码]]：Learned Absolute PE 到 RoPE 的演进原理
 - [[Transformer中的MLP]]：Transformer 块中 FFN / MLP 的计算结构
 - [[KV Cache概念与细节]]：推动注意力机制持续优化的推理显存瓶颈
+- [[从Qwen3看现代LLM架构]]：Qwen3 的 from-scratch 源码实现，对应上表 2025.05 一行的组件落地细节
