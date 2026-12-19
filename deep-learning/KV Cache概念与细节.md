@@ -67,7 +67,7 @@ $$
 - 标准多头注意力（MHA）下 $n_{\text{kv\_heads}} \cdot d_{\text{head}} = d_{\text{model}}$；
 - $\text{bytes}$：每个元素的字节数（FP32 为 $4$、FP16/BF16 为 $2$）。
 
-以源码中 GPT-2 124M 配置（`n_layers=12`、`emb_dim=768`、`context_length=1024`）为例：单条满长度序列（$B = 1, L = 1024$）在 FP16 下约占 $2 \times 12 \times 1 \times 1024 \times 768 \times 2\text{ B} \approx 36\text{ MiB}$（FP32 约 $72\text{ MiB}$）。放到百亿参数、数万上下文、高并发 batch 的生产部署中，$B \times L$ 迅速膨胀到数十 GB 级别，这也是工业界引入滑动窗口截断、GQA/MQA 与 PagedAttention 等优化的直接动机。
+以源码中 GPT-2 124M 配置（`n_layers=12`、`emb_dim=768`、`context_length=1024`）为例：单条满长度序列（$B = 1, L = 1024$）在 FP16 下约占 $2 \times 12 \times 1 \times 1024 \times 768 \times 2\text{ B} \approx 36\text{ MiB}$（FP32 约 $72\text{ MiB}$）。放到百亿参数、数万上下文、高并发 batch 的生产部署中，$B \times L$ 迅速膨胀到数十 GB 级别，这也是工业界引入滑动窗口截断、[[注意力机制优化|MQA / GQA / MLA]] 与 PagedAttention 等优化的直接动机。
 
 ## 四、源码拆解：位置编码与因果掩码的特别适配
 
@@ -113,6 +113,7 @@ self.register_buffer("cache_v", None, persistent=False)
 - [[深度学习首页]]
 - [[自回归生成与因果掩码]]：因果约束保证历史 $K, V$ 不变，以及训练期并行 vs 推理期自回归循环
 - [[多头注意力机制]]：多头张量形状 `(B, h, L, d_k)` 与 `Q @ K.T`、`attn @ V` 的计算流
+- [[注意力机制优化]]：通过 MQA / GQA / MLA 压缩 KV Cache 与显存带宽开销
 - [[Transformer位置编码]]：绝对位置编码长度上限与 RoPE 旋转角度偏移
 - [[文本生成采样]]：Decode 每步从末位 logits 采样出 `next_idx` 的策略与 PyTorch 实现
 - [[直观理解Transformer]]：缩放点积自注意力与 Decoder-only 整体生成链路
