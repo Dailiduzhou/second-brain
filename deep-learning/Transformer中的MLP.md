@@ -95,5 +95,6 @@ $$
 - [[直观理解Transformer]]：单头缩放点积自注意力与残差语义偏移 $\Delta \vec{E}_i$ 的直觉
 - [[交叉注意力与Transformer架构]]：经典架构图中 `Feed Forward` 与 `Add & Norm` 的位置
 - [[多头注意力机制]]：与 MLP 并列构成 Transformer 块的两大核心子层
+- [[MoE架构]]：将单个稠密 MLP / FFN 替换为“路由 + 多专家”的稀疏激活演进
 - [[多层线性网络与激活函数]]：通用全连接网络（MLP）与 ReLU / Sigmoid 等激活函数基础
 - [[文本生成采样]]：MLP 写回后的末位词元向量经 LM Head 投影为 logits，进入解码采样
